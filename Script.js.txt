@@ -1,0 +1,52 @@
+const habitList = document.getElementById("habitList");
+const today = new Date().toISOString().split("T")[0];
+
+document.getElementById("today").innerText = "Hoy: " + today;
+
+let habits = JSON.parse(localStorage.getItem("habits")) || [];
+
+function saveHabits() {
+  localStorage.setItem("habits", JSON.stringify(habits));
+}
+
+function addHabit() {
+  const input = document.getElementById("habitInput");
+  if (!input.value) return;
+
+  habits.push({
+    name: input.value,
+    date: today,
+    done: false
+  });
+
+  input.value = "";
+  saveHabits();
+  renderHabits();
+}
+
+function toggleHabit(index) {
+  habits[index].done = !habits[index].done;
+  saveHabits();
+  renderHabits();
+}
+
+function renderHabits() {
+  habitList.innerHTML = "";
+
+  habits.forEach((habit, index) => {
+    if (habit.date === today) {
+      const li = document.createElement("li");
+      li.className = habit.done ? "done" : "";
+
+      li.innerHTML = `
+        ${habit.name}
+        <input type="checkbox" ${habit.done ? "checked" : ""} 
+        onclick="toggleHabit(${index})">
+      `;
+
+      habitList.appendChild(li);
+    }
+  });
+}
+
+renderHabits();

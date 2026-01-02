@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mis Hábitos</title>
+
+  <!-- MÓVIL -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4CAF50">
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app">
+    <h1>✅ Mis Hábitos</h1>
+
+    <input type="text" id="habitInput" placeholder="Nuevo hábito">
+    <button onclick="addHabit()">Añadir hábito</button>
+
+    <p class="date" id="today"></p>
+
+    <ul id="habitList"></ul>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
